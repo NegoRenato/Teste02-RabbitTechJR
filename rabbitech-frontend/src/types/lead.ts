@@ -1,5 +1,7 @@
 export type LeadOrigem = 'Site' | 'Indicação' | 'Evento';
 
+export const LEAD_ORIGEM_OPTIONS: LeadOrigem[] = ['Site', 'Indicação', 'Evento'];
+
 export type LeadStatus = 'Novo' | 'Em contato' | 'Convertido';
 
 export const LEAD_STATUS_OPTIONS: LeadStatus[] = ['Novo', 'Em contato', 'Convertido'];
@@ -39,5 +41,22 @@ export interface LeadsApiResult {
   statusMessage: string;
   errorCode?: string;
   data?: LeadsPageData;
+  requestUrl: string;
+}
+
+export interface CreateLeadPayload {
+  nome: string;
+  email: string;
+  telefone: string;
+  origem: LeadOrigem;
+  status: LeadStatus;
+}
+
+export interface CreateLeadApiResult {
+  ok: boolean;
+  statusCode: number;
+  statusMessage: string;
+  errorCode?: string;
+  data?: Lead;
   requestUrl: string;
 }

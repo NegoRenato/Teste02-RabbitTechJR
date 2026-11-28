@@ -37,6 +37,7 @@ body {
 }
 
 button,
+input,
 select {
   font-family: inherit;
 }
