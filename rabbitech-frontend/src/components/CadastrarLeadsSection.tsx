@@ -174,7 +174,6 @@ export function CadastrarLeadsSection() {
             {apiResult.errorCode && (
               <span className="error-code-pill">{apiResult.errorCode}</span>
             )}
-            <span className="status-url">POST {apiResult.requestUrl}</span>
           </div>
           <p className="status-message">
             {apiResult.statusMessage}
@@ -295,7 +294,6 @@ export function CadastrarLeadsSection() {
               onChange={(event) => setStatus(event.target.value)}
               disabled={isSubmitting}
             >
-              <option value="">Padrão (Novo)</option>
               {LEAD_STATUS_OPTIONS.map((statusOption) => (
                 <option key={statusOption} value={statusOption}>
                   {statusOption}

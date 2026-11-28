@@ -131,14 +131,6 @@ export function ListarLeadsSection() {
           </select>
         </div>
 
-        <div className="query-preview">
-          <span className="query-preview-label">Rota da requisição:</span>
-          <code className="query-preview-code">
-            {`/leads?page=${currentPage}&limit=${LEADS_PAGE_LIMIT}${
-              selectedStatus ? `&status=${encodeURIComponent(selectedStatus)}` : ''
-            }`}
-          </code>
-        </div>
       </div>
 
       {isLoading && (
@@ -161,7 +153,6 @@ export function ListarLeadsSection() {
             {apiResult.errorCode && (
               <span className="error-code-pill">{apiResult.errorCode}</span>
             )}
-            <span className="status-url">{apiResult.requestUrl}</span>
           </div>
           <p className="status-message">{apiResult.statusMessage}</p>
         </div>
